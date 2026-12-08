@@ -270,18 +270,19 @@ class ScheduledEmailBundle(
                     while (isActive) {
                         val now = OffsetDateTime.now()
                         if (now.minute % minuteMod == 0) {
-                            runCatching {
-                                val resp =
-                                    client
-                                        .get {
-                                            url(
-                                                "https://${appConfig.corsDomains[0]}/app/ping",
-                                            )
-                                            accept(ContentType.Any)
-                                        }.body<String>()
-                                log.trace { resp }
-                                sendEmails(now)
-                            }
+                            val _ =
+                                runCatching {
+                                    val resp =
+                                        client
+                                            .get {
+                                                url(
+                                                    "https://${appConfig.corsDomains[0]}/app/ping",
+                                                )
+                                                accept(ContentType.Any)
+                                            }.body<String>()
+                                    log.trace { resp }
+                                    sendEmails(now)
+                                }
                         }
                         val newNow = OffsetDateTime.now()
                         delay(Duration.ofSeconds(Duration.ofMinutes(1).seconds - newNow.second))
