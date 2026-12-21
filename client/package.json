@@ -22,7 +22,7 @@
     "graphql-combine-query": "1.2.4",
     "moment-timezone": "0.6.6",
     "papaparse": "5.7.1",
-    "pinia": "^4.1.0",
+    "pinia": "^4.1.1",
     "vue": "3.5.47",
     "vue-router": "5.6.1",
     "vuetify": "4.3.6"
